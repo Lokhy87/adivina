@@ -28,3 +28,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['intento'])) {
     }
 }
 ?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Adivina el número</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <h1>Adivina el número (1 al 10)</h1>
+
+    <p><?= $mensaje ?></p>
+
+    <?php if (empty($juego_terminado)): ?>
+        <form method="post">
+            <input type="hidden" name="numero_secreto" value="<?= $numero_secreto ?>">
+            <input type="hidden" name="intentos" value="<?= $intentos ?>">
+            <label for="intento">Introduce un número:</label>
+            <input type="number" name="intento" min="1" max="10" required>
+            <button type="submit">Probar suerte</button>
+        </form>
+    <?php else: ?>
+        <form method="post">
+            <button type="submit">Jugar de nuevo</button>
+        </form>
+    <?php endif; ?>
+</body>
+</html>
